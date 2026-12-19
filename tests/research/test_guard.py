@@ -38,6 +38,10 @@ def test_test_match_raises_before_any_file_is_opened(monkeypatch):
     assert not any(str(TEST_ID) in p for p in opened)
 
 
+@pytest.mark.skipif(
+    not paths.OPENDATA.exists(),
+    reason="data/opendata is not present (the open data is linked, not committed)",
+)
 def test_exploration_match_loads():
     meta = io.load_metadata(EXPLORATION_ID)
     assert int(meta["id"]) == EXPLORATION_ID

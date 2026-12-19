@@ -3243,3 +3243,9 @@ Repository housekeeping: `git gc` packed the objects (24.31 MiB); it left the te
 ### README animate command runs as written (2026-11-19)
 
 README section 5: "--data data/opendata" added to the animate command, which needs it: "`looseball animate --data data/opendata --match ID --episode N --out FILE` draws ball N of `clips_enough.csv` (column `seq_i`)." README-limit test: 997 words, 2 figures or tables. Run from the repository root with a ball from the committed audit/s3h_test/clips_enough.csv (match 1874553, seq_i 4, an after-the-anchor loss): `uv run looseball animate --data data/opendata --match 1874553 --episode 4 --out OUT.mp4`, and the same command without `uv run` in the activated environment; each wrote an mp4 of 461,198 bytes, 74 frames, 18.5 s, exit status 0 (8 s). The README shows `looseball run` only by name, without arguments, so there was no run line to try. No number changes.
+
+### Test-only change: the open data test skips on a clone without data/opendata (2026-12-18)
+
+Test-only change; no measure, definition, frozen parameter or number changed, and no file under src/ was touched. On a fresh clone tests/research/test_guard.py::test_exploration_match_loads failed with FileNotFoundError, because it reads data/opendata/data/matches/1886347/1886347_match.json and data/opendata is a link that is never committed. The test now carries pytest.mark.skipif(not paths.OPENDATA.exists()) with the reason "data/opendata is not present (the open data is linked, not committed)". It is the only test that reads the open data: with data/opendata renamed, the suite before the change gave 1 failed, 93 passed, that test being the failure.
+
+Checked with `uv run pytest -q -rs`: data/opendata renamed, 93 passed, 1 skipped, the skip reported with its reason; data/opendata and data/cache both renamed (the state of a fresh clone), the same; both restored, 94 passed, no skips.
